@@ -1,2 +1,4 @@
-/build/*
-!/build/.npmkeep
+node_modules/
+*.jks
+*.keystore
+android/keystore.properties

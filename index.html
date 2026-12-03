@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#153663">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ACR Customer App</title>
-<style>@font-face{font-family:Montserrat;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/montserrat-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Montserrat;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Montserrat;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: practical, confident workshop service — a customer app that looks shipped
    IDEA: a service passport and live job card for every car the customer owns
@@ -258,7 +258,7 @@ input,select,textarea{border-radius:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<style>.hdr{padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}.tabs{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}.toast{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}html{-webkit-tap-highlight-color:transparent}</style></head>
+</head>
 <body>
 <div class="hdr">
 <div class="util"><div class="in"><span><i data-ic="pin"></i>Delhi NCR · 4 Centres</span><span class="hide-m"><i data-ic="clock"></i>24/7 Roadside Assistance</span><span class="sp"></span><a href="tel:+919205513001"><i data-ic="phone"></i>+91 92055 13001</a><a class="hide-m" href="https://www.autocarrepair.in" target="_blank" rel="noopener">autocarrepair.in</a></div></div>
@@ -293,7 +293,7 @@ input,select,textarea{border-radius:3px}
 {
 /* ===== APP CONFIG — edit these before release ===== */
 const CONFIG={
-  demo:false,          // true = sample customer data (preview); false = live app, starts empty with sign-up
+  demo:true,          // true = sample customer data (preview); false = live app, starts empty with sign-up
   helpline:'+91 92055 13001',        // central helpline, e.g. '+91 98xxxxxxxx'
   whatsapp:'919205513001' // ACR CRM WhatsApp number in international format without + or spaces, e.g. '9198xxxxxxxx'
 };

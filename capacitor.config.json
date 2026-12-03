@@ -1,22 +1,22 @@
 {
-	"appId": "in.autocarrepair.customer",
-	"appName": "ACR Auto Car Repair",
-	"webDir": "www",
-	"android": {
-		"backgroundColor": "#0F203A"
-	},
-	"plugins": {
-		"SystemBars": {
-			"insetsHandling": "css",
-			"initialViewportFitValueHint": "cover",
-			"style": "DARK"
-		},
-		"SplashScreen": {
-			"launchShowDuration": 1200,
-			"launchAutoHide": true,
-			"backgroundColor": "#0F203A",
-			"showSpinner": false,
-			"androidScaleType": "CENTER_CROP"
-		}
-	}
+  "appId": "in.autocarrepair.customer",
+  "appName": "ACR Auto Car Repair",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0F203A"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#0F203A",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    }
+  }
 }
