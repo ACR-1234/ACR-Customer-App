@@ -1,0 +1,65 @@
+# Builds the ACR Android app in GitHub's cloud — no Android Studio needed.
+# Run it from the Actions tab ("Run workflow") or by pushing a tag such as v1.0.0.
+# Outputs: a debug APK to install on test phones, and (when signing secrets are set) a signed .aab for Google Play.
+name: Build Android app
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.ACR_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install and copy web app into Android project
+        run: |
+          npm ci
+          python3 tools/build_www.py web-src/index.html
+          npx cap sync android
+
+      - name: Restore upload keystore
+        if: env.HAS_KEYSTORE == 'true'
+        run: |
+          echo "${{ secrets.ACR_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/acr-upload.jks"
+          echo "ACR_KEYSTORE_PATH=$RUNNER_TEMP/acr-upload.jks" >> "$GITHUB_ENV"
+
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Build signed release bundle (.aab)
+        if: env.HAS_KEYSTORE == 'true'
+        working-directory: android
+        env:
+          ACR_KEYSTORE_PASSWORD: ${{ secrets.ACR_KEYSTORE_PASSWORD }}
+          ACR_KEY_ALIAS: ${{ secrets.ACR_KEY_ALIAS }}
+          ACR_KEY_PASSWORD: ${{ secrets.ACR_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon bundleRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acr-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+
+      - uses: actions/upload-artifact@v4
+        if: env.HAS_KEYSTORE == 'true'
+        with:
+          name: acr-release-aab
+          path: android/app/build/outputs/bundle/release/*.aab
